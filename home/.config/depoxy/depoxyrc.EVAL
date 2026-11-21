@@ -268,6 +268,31 @@ export PW_OPTION_QUICK_TIG=true
 # and put-wise needs to sort & sign.
 export PW_OPTION_FETCH_BACKOFF="-8 hours"
 
+# During rebase, retain Commit Date on pick commits.
+# - Is this controversial?
+#   - Or is this just something most people don't care about?
+# - Author has a handful of specific use cases, but essentially
+#   I want the Commit Date to act as a content-last-modified date.
+#   - Think signing: If you wait until git-push to gpg-sign, do
+#     you want all the Commit Dates to be set the same (to "now")?
+#     - Or would you rather the Commit Dates remain unchanged,
+#       and to represent the last time you edited the content of
+#       each commit?
+#   - Or think sort-by-scope: If your repo has any scoped commits
+#     ("PROTECTED:" and "PRIVATE:" commits), do you want to
+#     change the Commit Dates every time you bubble-up the scoped
+#     commits after adding new commits?
+#     - Or would you rather the Commit Dates remain unchanged,
+#       because you didn't edit the scoped commits' contents?
+#     - Personally, I'd rather know when the scoped commits were
+#       each last edited. But, by default, the Commit Date often
+#       represents the last time you simply reordered commits.
+#       (Also, you can generally infer that a rebase happened
+#       if you see an older commit with a newer Commit Date
+#       then more recent commits.)
+export PW_OPTION_KEEP_COMMIT_DATE=true
+export TNEWTONS_KEEP_COMMIT_DATE=true
+
 # +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ #
 
 # Wire tig-newtons to run Neovim with minimal plugin profile..
