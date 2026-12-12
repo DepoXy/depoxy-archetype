@@ -554,7 +554,12 @@ export EDITOR_PREFER_NVIM=true
 export NVIM_OPEN_FILE_ON_SPAWN="[Scratch]"
 
 # Neovim Nightly HEAD builds enablement.
-export DXY_DAILY_OMR_UPGRADE_NEOVIM=true
+# - ISOFF/2026-12-09: Neovim v0.13.0 officially released!
+#   - Avoid v0.14.0-dev for now. It triggers some deprecation
+#     warnings (e.g., in Telescope.nvim) that we'll let the
+#     upstream authors address before we reactivate dev builds.
+#  export DXY_DAILY_OMR_UPGRADE_NEOVIM=true
+export DXY_DAILY_OMR_UPGRADE_NEOVIM=false
 
 # +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ #
 
