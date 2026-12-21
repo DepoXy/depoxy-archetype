@@ -547,17 +547,27 @@ register_depoxy_project_paths() {
   # ***
 
   # Not quite a "project" path, but a customizable path nonetheless.
-  # - E.g., "/Users/user/Documents/screencaps"
+  # - E.g., "/Users/user/Pictures/Screenshots/"
+  # - SAVVY: macOS defaults to ~/Desktop, which is configurable via defaults:
+  #     defaults write com.apple.screencapture location ~/Pictures/Screenshots
+  #     killall SystemUIServer
+  #   - GNOME Shell uses XDG's ~/Pictures and hardcoded (though localized)
+  #     _('Screenshots') subdirectory.
+  # OKILL/2026-12-21: Def. overkill (who changes XDG paths?), but on
+  # GNOME, honor user's XDG paths, in case different from defautls.
+  if [ -f "${XDG_CONFIG_HOME:-$HOME/.config}/user-dirs.dirs" ]; then
+    . "${XDG_CONFIG_HOME:-$HOME/.config}/user-dirs.dirs"
+  fi
   register "DXY_DEPOXY_SCREENCAPS_DIR" \
-    "${DEPOXY_SCREENCAPS_DIR:-${HOME}/Documents/screencaps}"
+    "${DEPOXY_SCREENCAPS_DIR:-${XDG_PICTURES_DIR:-${HOME}/Pictures}/Screenshots}"
 
-  # E.g., "${HOME}/Documents/screencaps"
+  # E.g., "${HOME}/Pictures/Screenshots"
   register_static "DXY_DEPOXY_SCREENCAPS_DIR__HOME_" "$(
     echo "${DXY_DEPOXY_SCREENCAPS_DIR}" \
       | sed -E "s@^${HOME}(/|$)@\\\\\${HOME}\1@"
   )"
 
-  # E.g., "/Documents/screencaps/"
+  # E.g., "/Pictures/Screenshots/"
   # - Used to generate ~/.gitignore (though when under Documents/,
   #   that directory already excluded, so this rule unnecessary;
   #   but included to support alternative screecaps/ paths).

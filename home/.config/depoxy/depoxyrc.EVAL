@@ -114,7 +114,7 @@ export DEPOXYDIR_RUNNING_NAME="DXY_DEPOXYDIR_RUNNING_NAME"
 # E.g., "${HOME}/.projlns"
 export DEPOXY_PROJLNS="DXY_DEPOXY_PROJLNS_DIR__HOME_"
 
-# E.g., "${HOME}/Documents/screencaps"
+# E.g., "${HOME}/Pictures/Screenshots"
 export DEPOXY_SCREENCAPS_DIR="DXY_DEPOXY_SCREENCAPS_DIR__HOME_"
 
 # E.g., "{HOME}/.kit"
