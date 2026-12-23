@@ -168,6 +168,13 @@ export DEPOXYDIR_VENDOR_FULL="DXY_VENDOR_HOME__HOME_"
 #
 #  export SHOILERPLATE="${HOME}/.kit/sh"
 
+# For the Homefries 'pf' command, which prints file URL for path.
+# - USAGE: Author uses username- and macOS/Linux-agnostic path in
+#   notes: /private/user (I've also got /Users/user/ on both OSes),
+#   so file:///path URLs in notes are easily openable in a browser.
+# - USYNC/CALSO: MRT_SYMLINK_NORMALIZE_HOME
+export HOMEFRIES_FILE_URL_HOME="/private/user"
+
 # +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ #
 
 # *** Oh My Repos project config
@@ -222,6 +229,7 @@ export LINK_DEEP_SUB_HOME="DXY_LINK_DEEP_SUB_HOME"
 
 # So that `symlink_overlay_file`, `symlink_mrinfuse_file`, etc., (which
 # call `symlink_overlay_file`) use the generic (universal) user home path.
+# - USYNC/CALSO: HOMEFRIES_FILE_URL_HOME
 export MRT_SYMLINK_NORMALIZE_HOME="/private/user"
 
 # +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ #
